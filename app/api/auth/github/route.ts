@@ -10,7 +10,7 @@ export async function GET(request: NextRequest) {
   const { data, error } = await supabase.auth.signInWithOAuth({
     provider: 'github',
     options: {
-      redirectTo: `${requestUrl.origin}/auth/callback?next=${encodeURIComponent(redirectTo)}`,
+      redirectTo: `${requestUrl.origin}/auth/callback?redirect_to=${encodeURIComponent(redirectTo)}`,
     },
   })
 
